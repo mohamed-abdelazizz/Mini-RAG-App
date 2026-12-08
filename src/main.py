@@ -8,7 +8,6 @@ from stores.llm.LLMProviderFactory import LLMProviderFactory
 app = FastAPI()
 
 
-@app.on_event("startup")
 async def startup_span():
     app_settings = get_settings()
     app.mongo_connection = AsyncIOMotorClient(app_settings.MONGODB_URL)
@@ -23,10 +22,14 @@ async def startup_span():
     app.embedding_client.set_embedding_model(model_id=app_settings.EMBEDDING_MODEL_ID,
                                              embedding_size=app_settings.EMBEDDING_MODEL_SIZE)
 
-@app.on_event("shutdown")
 async def shutdown_span():
     app.mongo_connection.close()
 
 
+app.router.on_startup.append(startup_span)
+app.router.on_shutdown.append(shutdown_span)
+
+
 app.include_router(base.base_router)
 app.include_router(data.data_router)
+
