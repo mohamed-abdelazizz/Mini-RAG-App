@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     GENERATION_DEFAULT_MAX_TOKENS: Optional[int] = None
     GENERATION_DEFAULT_TEMPERATURE: Optional[float] = None
 
+    VECTOR_DB_BACKEND: str
+    VECTOR_DB_PATH: str
+    VECTOR_DB_DISTANCE_METHOD: str
+
     class Config:
         env_file = ".env"
 
